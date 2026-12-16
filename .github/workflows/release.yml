@@ -151,7 +151,7 @@ jobs:
           find showcase/build -name '*.pdf' -exec sh -c 'cp "$1" showcase/pdfs/"$(echo "$1" | sed "s/.*\.\(.*\)\.pdf/\1.pdf/")"' _ {} \;
 
       - name: Capture showcase assets
-        uses: urmzd/teasr@v0
+        uses: urmzd/anyshot@v0
 
       - name: Commit assets to main
         run: |
