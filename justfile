@@ -45,13 +45,13 @@ ci: lint vet
     go build ./...
     go test ./...
 
-# Record showcase with teasr
+# Record showcase with anyshot
 record:
-    teasr showme
+    anyshot showme
 
-# Generate showcase assets (template previews + demo GIF) via teasr
+# Generate showcase assets (template previews + demo GIF) via anyshot
 showcase: install
     @mkdir -p showcase/pdfs
     incipit generate {{example_input}} -o showcase/build
     @find showcase/build -name '*.pdf' -exec sh -c 'cp "$1" showcase/pdfs/"$(echo "$1" | sed "s/.*\.\(.*\)\.pdf/\1.pdf/")"' _ {} \;
-    teasr showme
+    anyshot showme
